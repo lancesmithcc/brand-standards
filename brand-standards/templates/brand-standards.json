@@ -1,0 +1,972 @@
+{
+  "$schema": "../references/brand-standards.schema.json",
+  "schema_version": "2.1.0",
+  "meta": {
+    "brand": "{{BRAND_NAME}}",
+    "legal_name": "{{LEGAL_NAME}}",
+    "version": "1.0.0",
+    "updated": "{{YYYY-MM-DD}}",
+    "register": "{{brand|product}}",
+    "tagline": "{{TAGLINE or empty string}}",
+    "industry": "{{INDUSTRY: what they do}}",
+    "location": "{{CITY, REGION}}",
+    "atmosphere": "{{One concrete scene sentence: who, where, light, mood. Not abstract.}}",
+    "audience": {
+      "primary": "{{PRIMARY_AUDIENCE: who, how often, level}}",
+      "secondary": "{{SECONDARY_AUDIENCE}}",
+      "mindset": "{{AUDIENCE_MINDSET}}",
+      "decision_drivers": ["{{DRIVER_1}}", "{{DRIVER_2}}", "{{DRIVER_3}}"]
+    },
+    "personality": ["{{ADJ_1}}", "{{ADJ_2}}", "{{ADJ_3}}", "{{ADJ_4}}"]
+  },
+  "color": {
+    "strategy": {
+      "name": "{{restrained|committed|full-palette|drenched}}",
+      "rationale": "{{Why this strategy for this brand}}",
+      "proportion": "{{Neutrals x% · primary y% · ink z% · accent w%}}",
+      "neutral_hue": 0
+    },
+    "brand": {
+      "primary": {"hex": "{{#RRGGBB}}", "role": "Logo primary. Primary buttons, links, key accents.", "pantone": null, "source": "Logo"},
+      "primary-deep": {"hex": "{{#RRGGBB}}", "role": "Hover/pressed state for primary surfaces.", "pantone": null, "source": "Derived from primary"},
+      "primary-light": {
+        "hex": "{{#RRGGBB}}",
+        "role": "Primary on dark grounds: links, reversed logo mark, focus ring (>=3:1 on ink).",
+        "pantone": null,
+        "source": "Derived from primary"
+      },
+      "ink": {"hex": "{{#RRGGBB}}", "role": "Darkest logo colour. Headings, dark bands, footer.", "pantone": null, "source": "Logo"},
+      "accent": {"hex": "{{#RRGGBB}}", "role": "Optional sparing accent. Delete if the brand has none.", "pantone": null, "source": "{{source}}"}
+    },
+    "neutral": {
+      "chalk-50": {"hex": "{{#RRGGBB tinted toward neutral_hue}}", "role": "Raised surfaces, cards, inputs."},
+      "bone-100": {"hex": "{{#RRGGBB tinted toward neutral_hue}}", "role": "Page background (light)."},
+      "line-200": {"hex": "{{#RRGGBB tinted toward neutral_hue}}", "role": "Hairlines, dividers."},
+      "line-300": {"hex": "{{#RRGGBB tinted toward neutral_hue}}", "role": "Standard borders, disabled fills."},
+      "stone-400": {"hex": "{{#RRGGBB tinted toward neutral_hue}}", "role": "Input borders, strong UI lines (>=3:1 on page in both modes)."},
+      "muted-500": {"hex": "{{#RRGGBB tinted toward neutral_hue}}", "role": "Muted text on light (>=4.5:1)."},
+      "body-700": {"hex": "{{#RRGGBB tinted toward neutral_hue}}", "role": "Body text on light."},
+      "ink-800": {"hex": "{{#RRGGBB tinted toward neutral_hue}}", "role": "Headings on light when ink is too heavy."},
+      "fog-300": {"hex": "{{#RRGGBB tinted toward neutral_hue}}", "role": "Body text on dark."},
+      "fog-500": {"hex": "{{#RRGGBB tinted toward neutral_hue}}", "role": "Muted text on dark (>=4.5:1)."},
+      "night-700": {"hex": "{{#RRGGBB tinted toward neutral_hue}}", "role": "Hairlines on dark."},
+      "night-800": {"hex": "{{#RRGGBB tinted toward neutral_hue}}", "role": "Raised surfaces on dark."},
+      "night-900": {"hex": "{{#RRGGBB tinted toward neutral_hue}}", "role": "Page background (dark)."}
+    },
+    "semantic": {
+      "success": {"hex": "{{#RRGGBB}}", "role": "Confirmation."},
+      "warning": {"hex": "{{#RRGGBB}}", "role": "Attention."},
+      "error": {"hex": "{{#RRGGBB}}", "role": "Errors, destructive."},
+      "info": {"hex": "{{#RRGGBB}}", "role": "Neutral notices."}
+    },
+    "dataviz": {
+      "palette": {
+        "viz-1": {"hex": "{{#RRGGBB}}", "role": "Series 1 (usually primary)"},
+        "viz-2": {"hex": "{{#RRGGBB}}", "role": "Series 2"},
+        "viz-3": {"hex": "{{#RRGGBB}}", "role": "Series 3"},
+        "viz-4": {"hex": "{{#RRGGBB}}", "role": "Series 4"},
+        "viz-5": {"hex": "{{#RRGGBB}}", "role": "Series 5"},
+        "viz-6": {"hex": "{{#RRGGBB}}", "role": "Series 6 / other"},
+        "seq-1": {"hex": "{{#RRGGBB}}", "role": "Sequential lowest"},
+        "seq-2": {"hex": "{{#RRGGBB}}", "role": "Sequential"},
+        "seq-3": {"hex": "{{#RRGGBB}}", "role": "Sequential"},
+        "seq-5": {"hex": "{{#RRGGBB}}", "role": "Sequential highest"},
+        "div-neg-2": {"hex": "{{#RRGGBB}}", "role": "Diverging negative"},
+        "div-neg-1": {"hex": "{{#RRGGBB}}", "role": "Diverging negative light"},
+        "div-pos-1": {"hex": "{{#RRGGBB}}", "role": "Diverging positive light"}
+      },
+      "categorical": [
+        "{dataviz.palette.viz-1}",
+        "{dataviz.palette.viz-2}",
+        "{dataviz.palette.viz-3}",
+        "{dataviz.palette.viz-4}",
+        "{dataviz.palette.viz-5}",
+        "{dataviz.palette.viz-6}"
+      ],
+      "sequential": ["{dataviz.palette.seq-1}", "{dataviz.palette.seq-2}", "{dataviz.palette.seq-3}", "{brand.primary}", "{dataviz.palette.seq-5}"],
+      "diverging": ["{dataviz.palette.div-neg-2}", "{dataviz.palette.div-neg-1}", "{neutral.bone-100}", "{dataviz.palette.div-pos-1}", "{brand.primary}"],
+      "rules": [
+        "Use categorical colours in listed order; never more than six series.",
+        "Never rely on hue alone: label series directly; keep red/green-confusable series apart.",
+        "Gridlines in line-200, axis text in muted-500, numbers in the mono family."
+      ]
+    },
+    "roles": {
+      "light": {
+        "bg": {
+          "page": "{neutral.bone-100}",
+          "surface": "{neutral.chalk-50}",
+          "inverse": "{brand.ink}",
+          "primary": "{brand.primary}",
+          "sunken": "{neutral.line-200}"
+        },
+        "text": {
+          "default": "{brand.ink}",
+          "body": "{neutral.body-700}",
+          "muted": "{neutral.muted-500}",
+          "on-inverse": "{neutral.chalk-50}",
+          "muted-on-inverse": "{neutral.fog-500}",
+          "on-primary": "{neutral.chalk-50}",
+          "link": "{brand.primary}",
+          "link-hover": "{brand.primary-deep}",
+          "accent": "{brand.accent}"
+        },
+        "ui": {"border": "{neutral.line-200}", "border-strong": "{neutral.stone-400}", "focus-ring": "{brand.primary}"}
+      },
+      "dark": {
+        "bg": {
+          "page": "{neutral.night-900}",
+          "surface": "{neutral.night-800}",
+          "inverse": "{neutral.chalk-50}",
+          "primary": "{brand.primary}",
+          "sunken": "{brand.ink}"
+        },
+        "text": {
+          "default": "{neutral.chalk-50}",
+          "body": "{neutral.fog-300}",
+          "muted": "{neutral.fog-500}",
+          "on-inverse": "{brand.ink}",
+          "muted-on-inverse": "{neutral.muted-500}",
+          "on-primary": "{neutral.chalk-50}",
+          "link": "{brand.primary-light}",
+          "link-hover": "{neutral.chalk-50}",
+          "accent": "{brand.primary-light}"
+        },
+        "ui": {"border": "{neutral.night-700}", "border-strong": "{neutral.stone-400}", "focus-ring": "{brand.primary-light}"}
+      }
+    },
+    "overlay": {
+      "photo_horizontal": "linear-gradient(90deg, rgba({{INK_RGB}},0.92) 0%, rgba({{INK_RGB}},0.78) 42%, rgba({{INK_RGB}},0.42) 75%, rgba({{INK_RGB}},0.28) 100%)",
+      "photo_bottom": "linear-gradient(0deg, rgba({{INK_RGB}},0.82) 0%, rgba({{INK_RGB}},0.35) 55%, rgba({{INK_RGB}},0) 100%)"
+    }
+  },
+  "typography": {
+    "rationale": "{{Why the display face echoes the logo lettering; why the body face}}",
+    "families": {
+      "display": {
+        "name": "{{FONT_NAME}}",
+        "stack": "'{{FONT_NAME}}', {{fallbacks}}",
+        "role": "Headings, display, eyebrows. Bold caps echo the wordmark.",
+        "weights": {"bold": 700},
+        "source": "google-fonts",
+        "google_css": "{{https://fonts.googleapis.com/css2?family=...&display=swap or null}}",
+        "files": {"400": "fonts/{{File-Regular}}.ttf"},
+        "licence": {
+          "name": "{{e.g. SIL Open Font License 1.1}}",
+          "url": "{{licence url}}",
+          "file": "fonts/{{LICENCE.txt or null}}",
+          "embedding": "{{embedding terms}}"
+        }
+      },
+      "body": {
+        "name": "{{FONT_NAME}}",
+        "stack": "'{{FONT_NAME}}', {{fallbacks}}",
+        "role": "Body copy, UI, captions.",
+        "weights": {"light": 300, "regular": 400, "bold": 700},
+        "source": "google-fonts",
+        "google_css": "{{https://fonts.googleapis.com/css2?family=...&display=swap or null}}",
+        "files": {"400": "fonts/{{File-Regular}}.ttf"},
+        "licence": {
+          "name": "{{e.g. SIL Open Font License 1.1}}",
+          "url": "{{licence url}}",
+          "file": "fonts/{{LICENCE.txt or null}}",
+          "embedding": "{{embedding terms}}"
+        }
+      },
+      "mono": {
+        "name": "{{FONT_NAME}}",
+        "stack": "'{{FONT_NAME}}', {{fallbacks}}",
+        "role": "Numbers in tables, data labels, codes, token names.",
+        "weights": {"regular": 400, "bold": 700},
+        "source": "google-fonts",
+        "google_css": "{{https://fonts.googleapis.com/css2?family=...&display=swap or null}}",
+        "files": {"400": "fonts/{{File-Regular}}.ttf"},
+        "licence": {
+          "name": "{{e.g. SIL Open Font License 1.1}}",
+          "url": "{{licence url}}",
+          "file": "fonts/{{LICENCE.txt or null}}",
+          "embedding": "{{embedding terms}}"
+        }
+      }
+    },
+    "media": {
+      "web": {
+        "unit": "rem",
+        "base": "16px",
+        "ratio": 1.25,
+        "min_size": "0.875rem",
+        "measure": "Body line length 60-72ch.",
+        "steps": {
+          "display": {
+            "size": "clamp(2.75rem,7vw,5.5rem)",
+            "lh": "0.98",
+            "weight": 700,
+            "family": "display",
+            "tracking": "-0.01em",
+            "transform": "uppercase",
+            "use": "Hero headline"
+          },
+          "h1": {
+            "size": "clamp(2.25rem,4.5vw,3.5rem)",
+            "lh": "1.04",
+            "weight": 700,
+            "family": "display",
+            "tracking": "-0.01em",
+            "use": "Page title"
+          },
+          "h2": {
+            "size": "clamp(1.75rem,3vw,2.5rem)",
+            "lh": "1.1",
+            "weight": 700,
+            "family": "display",
+            "tracking": "-0.005em",
+            "use": "Section heading"
+          },
+          "h3": {"size": "1.5rem", "lh": "1.2", "weight": 700, "family": "display", "tracking": "0", "use": "Subsection, card title"},
+          "h4": {"size": "1.25rem", "lh": "1.3", "weight": 700, "family": "display", "tracking": "0", "use": "Minor heading"},
+          "body-lg": {"size": "1.1875rem", "lh": "1.6", "weight": 400, "family": "body", "tracking": "0", "use": "Lead paragraph"},
+          "body": {"size": "1.0625rem", "lh": "1.65", "weight": 400, "family": "body", "tracking": "0", "use": "Default text"},
+          "small": {"size": "0.9375rem", "lh": "1.5", "weight": 400, "family": "body", "tracking": "0", "use": "Captions, metadata"},
+          "eyebrow": {
+            "size": "0.875rem",
+            "lh": "1.3",
+            "weight": 700,
+            "family": "display",
+            "tracking": "0.22em",
+            "transform": "uppercase",
+            "use": "Section label"
+          },
+          "data": {"size": "0.9375rem", "lh": "1.5", "weight": 400, "family": "mono", "tracking": "0", "use": "Numbers, codes, prices"}
+        }
+      },
+      "print": {
+        "unit": "pt",
+        "min_size": 7,
+        "min_body": 9,
+        "steps": {
+          "display": {"size": 54, "lh": 0.95, "weight": 700, "family": "display", "transform": "uppercase", "use": "Poster headline"},
+          "h1": {"size": 32, "lh": 1.05, "weight": 700, "family": "display", "use": "Flyer headline"},
+          "h2": {"size": 20, "lh": 1.1, "weight": 700, "family": "display", "use": "Section heading"},
+          "h3": {"size": 13, "lh": 1.2, "weight": 700, "family": "display", "use": "Subhead, business-card name"},
+          "body": {"size": 9.5, "lh": 1.4, "weight": 400, "family": "body", "use": "Body copy"},
+          "small": {"size": 7.5, "lh": 1.35, "weight": 400, "family": "body", "use": "Fine print, card details"},
+          "eyebrow": {"size": 7.5, "lh": 1.2, "weight": 700, "family": "display", "tracking": "0.24em", "transform": "uppercase", "use": "Labels"}
+        }
+      },
+      "social": {
+        "unit": "px",
+        "canvas_px": [1080, 1080],
+        "min_size": 28,
+        "min_body": 34,
+        "steps": {
+          "display": {"size": 128, "lh": 0.95, "weight": 700, "family": "display", "transform": "uppercase", "use": "Single big statement"},
+          "h1": {"size": 88, "lh": 1.0, "weight": 700, "family": "display", "use": "Post headline"},
+          "h2": {"size": 60, "lh": 1.08, "weight": 700, "family": "display", "use": "Carousel slide heading"},
+          "body": {"size": 38, "lh": 1.3, "weight": 400, "family": "body", "use": "Supporting copy"},
+          "caption": {"size": 30, "lh": 1.3, "weight": 400, "family": "body", "use": "Dates, credits"},
+          "eyebrow": {"size": 28, "lh": 1.2, "weight": 700, "family": "display", "tracking": "0.24em", "transform": "uppercase", "use": "Label"}
+        }
+      },
+      "video": {
+        "unit": "px",
+        "canvas_px": [1920, 1080],
+        "min_size": 30,
+        "min_body": 40,
+        "steps": {
+          "title": {"size": 120, "lh": 0.95, "weight": 700, "family": "display", "transform": "uppercase", "use": "Title card"},
+          "subtitle": {"size": 56, "lh": 1.1, "weight": 400, "family": "body", "use": "Title card subline"},
+          "lower-third-name": {"size": 52, "lh": 1.1, "weight": 700, "family": "display", "use": "Lower third name"},
+          "lower-third-role": {"size": 34, "lh": 1.2, "weight": 400, "family": "body", "use": "Lower third role"},
+          "caption": {"size": 44, "lh": 1.25, "weight": 700, "family": "body", "use": "Burned-in captions"},
+          "eyebrow": {
+            "size": 30,
+            "lh": 1.2,
+            "weight": 700,
+            "family": "display",
+            "tracking": "0.24em",
+            "transform": "uppercase",
+            "use": "Chapter label"
+          }
+        }
+      },
+      "slides": {
+        "unit": "px",
+        "canvas_px": [1920, 1080],
+        "min_size": 22,
+        "min_body": 30,
+        "steps": {
+          "title": {"size": 96, "lh": 1.0, "weight": 700, "family": "display", "use": "Slide title"},
+          "heading": {"size": 64, "lh": 1.05, "weight": 700, "family": "display", "use": "Section slide"},
+          "subheading": {"size": 40, "lh": 1.2, "weight": 700, "family": "display", "use": "Slide subhead"},
+          "body": {"size": 32, "lh": 1.35, "weight": 400, "family": "body", "use": "Bullets, body"},
+          "footnote": {"size": 22, "lh": 1.3, "weight": 400, "family": "body", "use": "Sources, footers"},
+          "eyebrow": {"size": 22, "lh": 1.2, "weight": 700, "family": "display", "tracking": "0.24em", "transform": "uppercase", "use": "Label"}
+        }
+      }
+    }
+  },
+  "spacing": {
+    "system": "8-point grid on a 4px base. Vary section spacing for rhythm; never uniform padding everywhere.",
+    "unit": "4px",
+    "scale": {
+      "1": "0.25rem",
+      "2": "0.5rem",
+      "3": "0.75rem",
+      "4": "1rem",
+      "5": "1.5rem",
+      "6": "2rem",
+      "7": "2.5rem",
+      "8": "3rem",
+      "9": "4rem",
+      "10": "5rem",
+      "11": "6rem",
+      "12": "8rem"
+    }
+  },
+  "layout": {
+    "web": {
+      "containers": {"wide": "1200px", "content": "1080px", "narrow": "720px"},
+      "breakpoints": {"sm": "480px", "md": "768px", "lg": "1024px", "xl": "1280px"},
+      "grid": {"columns": 12, "gutter": "1.5rem", "margin": "clamp(1rem,4vw,2.5rem)"},
+      "section_padding": {"default": "clamp(4rem,8vw,7rem)", "tight": "clamp(2.5rem,5vw,4rem)", "hero": "clamp(5rem,10vw,9rem)"},
+      "deploy": "Deploy-agnostic: consume tokens.css (CSS custom properties) or this JSON; no framework or host assumed."
+    },
+    "print": {
+      "bleed_mm": 3,
+      "bleed_in": 0.125,
+      "safe_margin_mm": 5,
+      "color_mode": "CMYK, PDF/X-4, fonts embedded, 300 ppi images",
+      "min_resolution_ppi": 300,
+      "formats": {
+        "business_card": {
+          "trim_mm": [88.9, 50.8],
+          "trim_in": [3.5, 2]
+        },
+        "postcard_a6": {
+          "trim_mm": [148, 105]
+        },
+        "letter": {
+          "trim_mm": [215.9, 279.4],
+          "trim_in": [8.5, 11],
+          "safe_margin_mm": 12.7
+        },
+        "poster_18x24": {
+          "trim_mm": [457.2, 609.6],
+          "trim_in": [18, 24],
+          "safe_margin_mm": 12.7
+        }
+      }
+    },
+    "social": {
+      "formats": {
+        "square": {
+          "canvas_px": [1080, 1080],
+          "safe_px": {"top": 64, "right": 64, "bottom": 64, "left": 64},
+          "use": "Feed post"
+        },
+        "portrait": {
+          "canvas_px": [1080, 1350],
+          "safe_px": {"top": 64, "right": 64, "bottom": 64, "left": 64},
+          "use": "Feed post, preferred"
+        },
+        "story": {
+          "canvas_px": [1080, 1920],
+          "safe_px": {"top": 250, "right": 64, "bottom": 340, "left": 64},
+          "use": "Stories, reels covers (UI overlays top and bottom)"
+        },
+        "landscape": {
+          "canvas_px": [1200, 628],
+          "safe_px": {"top": 48, "right": 48, "bottom": 48, "left": 48},
+          "use": "Link previews, events"
+        }
+      },
+      "logo_placement": "Icon or primary variant inside the safe zone at 8-12% of canvas width; never inside platform UI overlay areas."
+    },
+    "video": {
+      "canvas_px": [1920, 1080],
+      "action_safe_pct": 93,
+      "title_safe_pct": 90,
+      "lower_third": {"x_px": 144, "y_px": 816, "max_width_px": 1100, "plate": "{brand.ink}"},
+      "vertical": {
+        "canvas_px": [1080, 1920],
+        "safe_px": {"top": 220, "right": 64, "bottom": 420, "left": 64}
+      }
+    },
+    "slides": {
+      "canvas_px": [1920, 1080],
+      "margin_px": 96,
+      "columns": 12,
+      "gutter_px": 32,
+      "baseline_px": 8
+    },
+    "channels": {
+      "verified": "2026-06 reference snapshot. Platform specs change often: recheck each platform's current ad specs before posting (see references/channels.md).",
+      "google": {
+        "kind": "paid",
+        "covers": ["Performance Max", "Display", "Demand Gen", "YouTube"],
+        "placements": {
+          "image-landscape": {
+            "canvas_px": [1200, 628],
+            "aspect": "1.91:1",
+            "min_px": [600, 314]
+          },
+          "image-square": {
+            "canvas_px": [1200, 1200],
+            "aspect": "1:1",
+            "min_px": [300, 300]
+          },
+          "image-portrait": {
+            "canvas_px": [960, 1200],
+            "aspect": "4:5",
+            "min_px": [480, 600]
+          },
+          "logo-square": {
+            "canvas_px": [1200, 1200],
+            "aspect": "1:1",
+            "min_px": [128, 128]
+          },
+          "logo-landscape": {
+            "canvas_px": [1200, 300],
+            "aspect": "4:1",
+            "min_px": [512, 128]
+          },
+          "youtube-instream": {
+            "canvas_px": [1920, 1080],
+            "aspect": "16:9",
+            "safe_px": {"top": 54, "right": 96, "bottom": 140, "left": 96}
+          },
+          "youtube-shorts": {
+            "canvas_px": [1080, 1920],
+            "aspect": "9:16",
+            "safe_px": {"top": 180, "right": 190, "bottom": 420, "left": 60}
+          }
+        },
+        "text_on_image": "Avoid overlaid text, buttons and logos on PMax/Display image assets; supply the logo as its own asset. Google may reject or limit images with overlays.",
+        "copy_limits": {"headline": 30, "long_headline": 90, "description": 90, "short_description": 60, "business_name": 25},
+        "file_limits": {
+          "image_types": ["jpg", "png"],
+          "image_max_kb": 5120,
+          "video": "Hosted on YouTube; 10s minimum for PMax"
+        },
+        "logo_variant": "icon (logo-square) / primary (logo-landscape), on a plate when the ground is not a brand role",
+        "type_scale": "social"
+      },
+      "facebook": {
+        "kind": "paid+organic",
+        "placements": {
+          "feed-square": {
+            "canvas_px": [1080, 1080],
+            "aspect": "1:1",
+            "safe_px": {"top": 54, "right": 54, "bottom": 54, "left": 54}
+          },
+          "feed-portrait": {
+            "canvas_px": [1080, 1350],
+            "aspect": "4:5",
+            "safe_px": {"top": 54, "right": 54, "bottom": 54, "left": 54}
+          },
+          "stories-reels": {
+            "canvas_px": [1080, 1920],
+            "aspect": "9:16",
+            "safe_px": {"top": 270, "right": 120, "bottom": 670, "left": 60}
+          },
+          "link": {
+            "canvas_px": [1200, 628],
+            "aspect": "1.91:1",
+            "safe_px": {"top": 32, "right": 32, "bottom": 32, "left": 32}
+          }
+        },
+        "text_on_image": "No hard 20% rule any more, but less text serves better. Keep text and logo out of the Reels/Stories top 14% and bottom 35%.",
+        "copy_limits": {"primary_text": 125, "headline": 40, "description": 30},
+        "file_limits": {
+          "image_types": ["jpg", "png"],
+          "image_max_mb": 30,
+          "video_types": ["mp4", "mov"],
+          "video_max_gb": 4
+        },
+        "logo_variant": "icon in the safe zone, chosen by logo.selection.by_background_icon",
+        "type_scale": "social"
+      },
+      "instagram": {
+        "kind": "paid+organic",
+        "placements": {
+          "feed-square": {
+            "canvas_px": [1080, 1080],
+            "aspect": "1:1",
+            "safe_px": {"top": 54, "right": 54, "bottom": 54, "left": 54}
+          },
+          "feed-portrait": {
+            "canvas_px": [1080, 1350],
+            "aspect": "4:5",
+            "safe_px": {"top": 54, "right": 54, "bottom": 54, "left": 54}
+          },
+          "stories-reels": {
+            "canvas_px": [1080, 1920],
+            "aspect": "9:16",
+            "safe_px": {"top": 270, "right": 120, "bottom": 670, "left": 60}
+          },
+          "profile-grid-crop": {
+            "canvas_px": [1080, 1440],
+            "aspect": "3:4",
+            "note": "Profile grid shows a 3:4 centre crop; keep key content central."
+          }
+        },
+        "text_on_image": "Keep text inside the safe zone; Reels caption and action rail cover the bottom and right.",
+        "copy_limits": {"caption": 2200, "caption_visible": 125, "hashtags_max": 30},
+        "file_limits": {
+          "image_types": ["jpg", "png"],
+          "image_max_mb": 30,
+          "video_types": ["mp4", "mov"],
+          "video_max_gb": 4
+        },
+        "logo_variant": "icon, bottom-left inside safe zone",
+        "type_scale": "social"
+      },
+      "tiktok": {
+        "kind": "paid+organic",
+        "placements": {
+          "in-feed": {
+            "canvas_px": [1080, 1920],
+            "aspect": "9:16",
+            "safe_px": {"top": 150, "right": 140, "bottom": 440, "left": 60}
+          }
+        },
+        "text_on_image": "Native-looking text only, inside the safe zone. The right action rail and bottom caption area cover content.",
+        "copy_limits": {"ad_text": 100, "display_name": 20},
+        "file_limits": {
+          "video_types": ["mp4", "mov"],
+          "video_max_mb": 500,
+          "video_length_s": "5-60, 9-15 recommended"
+        },
+        "logo_variant": "icon, top-left inside safe zone, or none (profile shows it)",
+        "type_scale": "video"
+      },
+      "x": {
+        "kind": "paid+organic",
+        "placements": {
+          "image-landscape": {
+            "canvas_px": [1200, 675],
+            "aspect": "16:9",
+            "safe_px": {"top": 32, "right": 32, "bottom": 32, "left": 32}
+          },
+          "image-square": {
+            "canvas_px": [1200, 1200],
+            "aspect": "1:1",
+            "safe_px": {"top": 48, "right": 48, "bottom": 48, "left": 48}
+          },
+          "website-card": {
+            "canvas_px": [800, 418],
+            "aspect": "1.91:1",
+            "safe_px": {"top": 24, "right": 24, "bottom": 24, "left": 24}
+          }
+        },
+        "text_on_image": "Timeline may crop previews; keep text central.",
+        "copy_limits": {"post": 280, "card_headline": 70},
+        "file_limits": {
+          "image_types": ["jpg", "png", "webp"],
+          "image_max_mb": 5,
+          "gif_max_mb": 15,
+          "video_types": ["mp4", "mov"],
+          "video_max_gb": 1,
+          "video_max_s": 140
+        },
+        "logo_variant": "icon or primary by background rule",
+        "type_scale": "social"
+      },
+      "bluesky": {
+        "kind": "organic-only (no ad product)",
+        "placements": {
+          "image-square": {
+            "canvas_px": [1080, 1080],
+            "aspect": "1:1",
+            "safe_px": {"top": 48, "right": 48, "bottom": 48, "left": 48}
+          },
+          "image-landscape": {
+            "canvas_px": [1200, 675],
+            "aspect": "16:9",
+            "safe_px": {"top": 32, "right": 32, "bottom": 32, "left": 32}
+          },
+          "link-card": {
+            "canvas_px": [1200, 630],
+            "aspect": "1.91:1",
+            "safe_px": {"top": 32, "right": 32, "bottom": 32, "left": 32}
+          }
+        },
+        "text_on_image": "Alt text is expected by the community; write it for every image.",
+        "copy_limits": {"post": 300, "alt_text": 2000, "images_per_post": 4},
+        "file_limits": {
+          "image_types": ["jpg", "png", "webp"],
+          "image_max_mb": 1,
+          "video_types": ["mp4"],
+          "video_max_mb": 100,
+          "video_max_s": 180
+        },
+        "logo_variant": "icon or primary by background rule",
+        "type_scale": "social"
+      },
+      "linkedin": {
+        "kind": "paid+organic",
+        "placements": {
+          "single-image-landscape": {
+            "canvas_px": [1200, 627],
+            "aspect": "1.91:1",
+            "safe_px": {"top": 32, "right": 32, "bottom": 32, "left": 32}
+          },
+          "single-image-square": {
+            "canvas_px": [1200, 1200],
+            "aspect": "1:1",
+            "safe_px": {"top": 48, "right": 48, "bottom": 48, "left": 48}
+          },
+          "single-image-vertical": {
+            "canvas_px": [720, 900],
+            "aspect": "4:5",
+            "safe_px": {"top": 36, "right": 36, "bottom": 36, "left": 36}
+          }
+        },
+        "text_on_image": "Business register: one short line on image at most.",
+        "copy_limits": {"intro_text": 600, "intro_visible": 150, "headline": 200, "headline_recommended": 70, "description": 300},
+        "file_limits": {
+          "image_types": ["jpg", "png", "gif"],
+          "image_max_mb": 5,
+          "video_types": ["mp4"],
+          "video_max_mb": 200,
+          "video_length_s": "3-1800"
+        },
+        "logo_variant": "primary or icon by background rule",
+        "type_scale": "social"
+      }
+    }
+  },
+  "radius": {"none": "0", "sm": "4px", "md": "8px", "lg": "16px", "pill": "999px", "note": "{{radius rationale}}"},
+  "border": {"hairline": "1px solid {neutral.line-200}", "standard": "1px solid {neutral.line-300}", "strong": "2px solid {brand.ink}"},
+  "elevation": {
+    "note": "Depth from tint contrast first, shadow second.",
+    "sm": "0 1px 2px rgba({{INK_RGB}},0.08)",
+    "md": "0 6px 20px rgba({{INK_RGB}},0.10)",
+    "lg": "0 18px 48px rgba({{INK_RGB}},0.14)"
+  },
+  "logo": {
+    "master": {"file": "logo/source/{{slug}}-master.svg", "origin": "client-vector"},
+    "lockup": "{{Describe the lockup: mark position, wordmark lines}}",
+    "measure": {"name": "x", "definition": "{{Cap height of the main wordmark line}}"},
+    "variants": {
+      "primary": {"use": "Default on light grounds."},
+      "reversed": {"use": "On ink/dark grounds."},
+      "mono-dark": {"use": "One-colour ink: stamps, single-colour print."},
+      "mono-light": {"use": "One-colour light: on primary or dark photography."},
+      "icon": {"use": "Avatars, favicons, social watermark."},
+      "wordmark": {"use": "Narrow horizontal spaces."}
+    },
+    "selection": {
+      "method": "first-preferred-meeting-min-ratio",
+      "min_ratio": 3,
+      "min_ratio_colour": 4.5,
+      "preference": ["primary", "reversed", "mono-dark", "mono-light"],
+      "overrides": {},
+      "by_background": {},
+      "photo_rule": "On photography: sample the logo footprint, then run scripts/contrast.py pick --bg <average hex>. If no variant reaches 3:1, place the logo on a solid page or ink plate with full clear space."
+    },
+    "misuse": [
+      "Do not recolour outside the six variants, and never recolour with CSS filters",
+      "Do not stretch, skew, rotate or outline",
+      "Do not add shadows, glows or bevels",
+      "Do not place the full-colour logo on the primary colour or busy photos",
+      "Do not separate or rearrange lockup elements",
+      "Do not reset the wordmark in any font"
+    ]
+  },
+  "voice": {
+    "tone": "{{VOICE_TONE: who it sounds like}}",
+    "principles": ["{{PRINCIPLE_1}}", "{{PRINCIPLE_2}}"],
+    "do": ["{{DO_1}}", "{{DO_2}}"],
+    "dont": ["{{DONT_1}}", "Em dashes or double hyphens"],
+    "banned_words": ["{{BANNED_1}}", "{{BANNED_2}}", "{{BANNED_3}}", "elevate", "unleash", "world-class"],
+    "preferred_terms": {"{{use this}}": "{{instead of this}}"},
+    "punctuation": {"em_dash": false, "exclamation_in_headlines": false, "oxford_comma": true, "case_headlines": "Sentence case except display caps"},
+    "channels": {
+      "web": {"sample": "{{on-brand web sample}}", "max_words": 20},
+      "social": {"sample": "{{on-brand social sample}}", "max_words": 30},
+      "email": {"sample": "{{on-brand email sample}}", "max_words": 120},
+      "print": {"sample": "{{on-brand print sample}}", "max_words": 15},
+      "video": {"sample": "{{on-brand video sample}}", "max_words": 12},
+      "signage": {"sample": "{{on-brand signage sample}}", "max_words": 8}
+    },
+    "samples": {
+      "cta_primary": "{{Primary CTA}}",
+      "cta_secondary": "{{Secondary CTA}}",
+      "alert": "{{Short notice}}",
+      "card_eyebrow": "{{Card label}}",
+      "card_title": "{{Card title}}",
+      "card_body": "{{Card body}}",
+      "person_name": "{{Staff name}}",
+      "person_role": "{{Staff role}}",
+      "badges": ["{{Badge}}", "{{Badge}}", "{{Accent badge}}"],
+      "table_head": ["{{Item}}", "{{Price}}"],
+      "table": [
+        ["{{Item}}", "{{Value}}"]
+      ]
+    }
+  },
+  "motion": {
+    "ui": {
+      "easing": {"out": "cubic-bezier(0.22,1,0.36,1)", "in-out": "cubic-bezier(0.65,0,0.35,1)"},
+      "duration": {"fast": "140ms", "base": "240ms", "slow": "420ms"},
+      "rules": ["Ease out for entrances; no bounce or elastic", "Animate transform and opacity only", "Honor prefers-reduced-motion"]
+    },
+    "logo_animation": {
+      "variant": "primary (reversed on dark grounds)",
+      "duration_ms": 1600,
+      "easing": "cubic-bezier(0.22,1,0.36,1)",
+      "sequence": ["{{0-500ms: mark enters}}", "{{wordmark enters}}", "{{hold}}"],
+      "rules": ["Never spin, bounce or flip the mark", "Static fallback: show the final frame"]
+    },
+    "lower_thirds": {
+      "in_ms": 320,
+      "hold_ms": 4000,
+      "out_ms": 240,
+      "easing": "cubic-bezier(0.22,1,0.36,1)",
+      "style": "Ink plate slides up 16px and fades in; name then role, 80ms stagger."
+    },
+    "captions": {
+      "max_chars_per_line": 32,
+      "max_lines": 2,
+      "size": "{typography.media.video.steps.caption.size}",
+      "plate": "rgba({{INK_RGB}},0.82)",
+      "position": "Bottom centre inside title-safe",
+      "case": "Sentence case"
+    },
+    "transitions": {
+      "default": "cut",
+      "allowed": ["cut", "crossfade 240ms", "push-up 320ms on section changes"],
+      "banned": ["spin", "star wipe", "glitch", "zoom blur", "3D cube", "page curl"]
+    },
+    "reduced_motion": "Replace movement with opacity fades of 140ms or less; disable the arrow draw-on and parallax."
+  },
+  "iconography": {
+    "style": "line",
+    "stroke_px": 1.75,
+    "grid_px": 24,
+    "sizes_px": [16, 20, 24, 32, 48],
+    "min_px": 16,
+    "library": {"name": "{{Lucide}}", "licence": "{{ISC}}", "url": "{{https://lucide.dev}}"},
+    "color": {"default": "{roles.light.text.default}", "accent": "{brand.primary}", "on_inverse": "{roles.light.text.on-inverse}"},
+    "rules": [
+      "Round caps and joins, single weight",
+      "Never mix filled and line icons",
+      "No emoji or multicolour icons as UI",
+      "Label every icon-only button"
+    ]
+  },
+  "imagery": {
+    "principle": "Imagery must look like the brand's own work: real, on-tone, true. Every image passes the appropriateness gate. When in doubt, leave it out.",
+    "provenance_required": true,
+    "source_priority": [
+      {
+        "rank": 1,
+        "source": "Owned photography of the actual business",
+        "use_for": "The real business: people, premises, product, work. Always first choice.",
+        "tool": "Client shoot; signed releases"
+      },
+      {
+        "rank": 2,
+        "source": "GPT Image 2",
+        "use_for": "Brand, hero and text-bearing assets: key art, campaign compositions, posters, mockups. Never presented as a real photo of the business's people, premises or results.",
+        "tool": "/gpt-image"
+      },
+      {
+        "rank": 3,
+        "source": "Stock (Pexels, Unsplash)",
+        "use_for": "Real-world scenes owned photography cannot cover yet; placeholders until the shoot.",
+        "tool": "pexels / unsplash skills; Unsplash needs track-download per photo"
+      },
+      {
+        "rank": 4,
+        "source": "fal.ai",
+        "use_for": "Fallback generation when the above are unavailable; abstract textures and background plates.",
+        "tool": "fal skill"
+      }
+    ],
+    "approved_subjects": ["{{SUBJECT_1}}", "{{SUBJECT_2}}", "{{SUBJECT_3}}", "{{SUBJECT_4}}"],
+    "strictly_prohibited": [
+      "Generated images presented as real photos of the business's people, premises, products or results",
+      "{{Clichéd category stock for this industry}}",
+      "Cold or teal grading, heavy HDR, oversharpening, fake saturation",
+      "Watermarked, comp, unlicensed, competitor or unattributed images",
+      "Clip-art, cartoon or generic vector illustrations",
+      "{{Unsafe or incorrect depictions for this industry}}",
+      "Empty staged gyms with no human scale",
+      "Stretched, skewed or upscaled low-resolution images"
+    ],
+    "safety_and_suitability": {
+      "correctness": "{{PPE / correctness rule for this industry}}",
+      "people": "Authentic, not glamour-posed; faces need a signed release.",
+      "respect": "Written consent before publishing anything identifiable; minors only with guardian consent."
+    },
+    "style": {
+      "treatment": "{{light + white balance matching the neutrals}}",
+      "mood": "{{mood}}",
+      "composition": "Rule of thirds; leave a calm area for text; subject sharp, background calm.",
+      "color_harmony": "{{which brand tones to favour in frame}}",
+      "grade": "Subtle; no filters or vignettes except the brand overlay."
+    },
+    "overlay": {
+      "for_text_horizontal": "{color.overlay.photo_horizontal}",
+      "for_caption_bottom": "{color.overlay.photo_bottom}",
+      "rule": "Text over a photo sits on the overlay and reaches 4.5:1. Never light text on an un-overlaid photo."
+    },
+    "ratios": {"hero": "16:9 or 3:2", "card": "4:3", "portrait": "4:5", "story": "9:16", "square": "1:1"},
+    "technical": {
+      "format": "WebP q80-85; JPEG q82 fallback; PNG only for transparency.",
+      "color_profile": "sRGB for screen; CMYK conversion happens at print export only.",
+      "max_long_edge": {"hero": 1920, "section": 1600, "card": 1000, "thumb": 600},
+      "weight_budget_kb": {"hero": 220, "section": 180, "card": 120, "thumb": 40},
+      "lazy_loading": "loading=lazy below the fold; eager on the LCP hero.",
+      "dimensions": "Set width/height or aspect-ratio.",
+      "fit": "object-fit: cover; never distort; never upscale."
+    },
+    "licensing": {
+      "owned": "Signed release before publishing identifiable people.",
+      "gpt_image": "Log prompt and output path; brand compositions only.",
+      "pexels": "Free; attribution appreciated, not required.",
+      "unsplash": "Free; call track-download per use.",
+      "fal": "Log model and prompt; abstract or background use only."
+    },
+    "alt_text": {
+      "rule": "Descriptive and specific: who or what, doing what, where. Decorative only: alt=\"\".",
+      "good": "{{example}}",
+      "bad": ["image", "photo.jpg"]
+    },
+    "checklist": [
+      "Owned, or sourced in the precedence order and licensed?",
+      "Not a generated image presented as a real photo of the business?",
+      "On-tone, true colour, brand tones present?",
+      "Safety and correctness right for the industry?",
+      "Release or guardian consent on file if identifiable?",
+      "Text overlay applied and 4.5:1 or better?",
+      "Correct ratio, sRGB, WebP, under weight budget, dimensions set?",
+      "Descriptive alt text written?"
+    ],
+    "current_assets": {
+      "note": "List every image used, its slot and source; flag placeholders.",
+      "files": {}
+    }
+  },
+  "components": {
+    "button": {
+      "primary": {
+        "bg": "{roles.light.bg.primary}",
+        "text": "{roles.light.text.on-primary}",
+        "radius": "{radius.sm}",
+        "padding": "0.875rem 1.5rem",
+        "weight": 700,
+        "min_height": "44px",
+        "hover_bg": "{brand.primary-deep}"
+      },
+      "secondary": {
+        "bg": "transparent",
+        "text": "{roles.light.text.default}",
+        "border": "{border.strong}",
+        "radius": "{radius.sm}",
+        "padding": "0.8125rem 1.4375rem",
+        "weight": 700,
+        "min_height": "44px",
+        "hover_bg": "{neutral.line-200}"
+      },
+      "on-inverse": {
+        "bg": "transparent",
+        "text": "{roles.light.text.on-inverse}",
+        "border": "2px solid {neutral.chalk-50}",
+        "radius": "{radius.sm}",
+        "padding": "0.8125rem 1.4375rem",
+        "weight": 700,
+        "min_height": "44px"
+      },
+      "rule": "One primary button per view; everything else secondary, ghost or a text link."
+    },
+    "link": {
+      "color": "{roles.light.text.link}",
+      "hover": "{roles.light.text.link-hover}",
+      "decoration": "underline 1px, 0.15em offset",
+      "rule": "Links are always underlined in body copy."
+    },
+    "card": {
+      "bg": "{roles.light.bg.surface}",
+      "border": "{border.hairline}",
+      "radius": "{radius.md}",
+      "padding": "1.5rem",
+      "shadow": "{elevation.sm}",
+      "rule": "Vary card content and size; never a grid of identical icon cards."
+    },
+    "input": {
+      "bg": "{roles.light.bg.surface}",
+      "text": "{roles.light.text.default}",
+      "border": "1px solid {roles.light.ui.border-strong}",
+      "radius": "{radius.sm}",
+      "padding": "0.75rem 0.875rem",
+      "focus": "2px solid {roles.light.ui.focus-ring}",
+      "min_height": "44px",
+      "rule": "Always a visible label above the field."
+    },
+    "badge": {
+      "bg": "{brand.primary}",
+      "text": "{roles.light.text.on-primary}",
+      "radius": "{radius.pill}",
+      "padding": "0.25rem 0.625rem",
+      "font": "eyebrow",
+      "rule": "Status and category chips only."
+    },
+    "alert": {
+      "bg": "{roles.light.bg.surface}",
+      "border": "1px solid {semantic.info}",
+      "radius": "{radius.md}",
+      "icon": "required",
+      "rule": "Full 1px border in the semantic colour plus an icon; never a coloured side stripe."
+    },
+    "nav": {
+      "bg": "{roles.light.bg.page}",
+      "text": "{roles.light.text.default}",
+      "height": "72px",
+      "border_bottom": "{border.hairline}",
+      "rule": "Solid background; never translucent or blurred. Nav CTA is secondary when the hero has the primary."
+    },
+    "table": {
+      "header_bg": "{neutral.line-200}",
+      "row_border": "{border.hairline}",
+      "numeric_font": "mono",
+      "rule": "Right-align numbers; mono family for figures."
+    },
+    "lower_third": {
+      "plate": "{layout.video.lower_third.plate}",
+      "name_style": "video.lower-third-name",
+      "role_style": "video.lower-third-role",
+      "text": "{roles.dark.text.default}",
+      "rule": "Inside title-safe; icon variant at 48px optional."
+    }
+  },
+  "accessibility": {
+    "standard": "WCAG 2.2 AA: 4.5:1 body text, 3:1 large text, UI and graphics",
+    "min_ratio": {"normal": 4.5, "large": 3.0},
+    "required_pairs": [
+      {"fg": "text.default", "bg": "bg.page", "min": 4.5},
+      {"fg": "text.body", "bg": "bg.page", "min": 4.5},
+      {"fg": "text.muted", "bg": "bg.page", "min": 4.5},
+      {"fg": "text.body", "bg": "bg.surface", "min": 4.5},
+      {"fg": "text.muted", "bg": "bg.surface", "min": 4.5},
+      {"fg": "text.on-inverse", "bg": "bg.inverse", "min": 4.5},
+      {"fg": "text.muted-on-inverse", "bg": "bg.inverse", "min": 4.5},
+      {"fg": "text.on-primary", "bg": "bg.primary", "min": 4.5},
+      {"fg": "text.link", "bg": "bg.page", "min": 4.5},
+      {"fg": "text.link", "bg": "bg.surface", "min": 4.5},
+      {"fg": "text.link-hover", "bg": "bg.page", "min": 4.5},
+      {"fg": "text.accent", "bg": "bg.page", "min": 3},
+      {"fg": "ui.focus-ring", "bg": "bg.page", "min": 3},
+      {"fg": "ui.border-strong", "bg": "bg.page", "min": 3},
+      {"fg": "ui.border-strong", "bg": "bg.surface", "min": 3}
+    ],
+    "contrast_pairs": [],
+    "logo_pairs": [],
+    "min_target_px": 44,
+    "focus": "Visible 2px focus ring in ui.focus-ring, 2px offset, on every interactive element",
+    "motion": "Honor prefers-reduced-motion (see motion.reduced_motion)",
+    "semantics": "Ordered headings, labelled inputs, alt text on meaningful images, captions on all video"
+  }
+}

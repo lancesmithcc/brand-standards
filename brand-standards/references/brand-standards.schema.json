@@ -1,0 +1,1902 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:brand-standards:schema:2.1.0",
+  "title": "Brand standards",
+  "description": "Machine-readable brand source of truth consumed by every asset skill (web, print, social, video, slides, imagery). Validate with scripts/validate.py, which also resolves token references and checks computed contrast.",
+  "type": "object",
+  "required": [
+    "$schema",
+    "schema_version",
+    "meta",
+    "color",
+    "typography",
+    "spacing",
+    "layout",
+    "radius",
+    "border",
+    "elevation",
+    "logo",
+    "voice",
+    "motion",
+    "iconography",
+    "imagery",
+    "components",
+    "accessibility"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Relative path to this schema file (copied next to the brand JSON by new-brand.py)."
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^2\\.[0-9]+\\.[0-9]+$"
+    },
+    "meta": {
+      "type": "object",
+      "required": [
+        "brand",
+        "version",
+        "updated",
+        "register",
+        "industry",
+        "atmosphere",
+        "audience",
+        "personality"
+      ],
+      "properties": {
+        "brand": {
+          "$ref": "#/$defs/text"
+        },
+        "legal_name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "updated": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "register": {
+          "enum": [
+            "brand",
+            "product"
+          ]
+        },
+        "tagline": {
+          "type": "string"
+        },
+        "industry": {
+          "$ref": "#/$defs/text"
+        },
+        "location": {
+          "type": "string"
+        },
+        "atmosphere": {
+          "$ref": "#/$defs/text",
+          "description": "One concrete scene sentence: who, where, light, mood."
+        },
+        "audience": {
+          "type": "object",
+          "required": [
+            "primary",
+            "mindset",
+            "decision_drivers"
+          ],
+          "properties": {
+            "primary": {
+              "$ref": "#/$defs/text"
+            },
+            "secondary": {
+              "type": "string"
+            },
+            "mindset": {
+              "$ref": "#/$defs/text"
+            },
+            "decision_drivers": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        "personality": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "color": {
+      "type": "object",
+      "required": [
+        "strategy",
+        "brand",
+        "neutral",
+        "semantic",
+        "dataviz",
+        "roles"
+      ],
+      "properties": {
+        "strategy": {
+          "type": "object",
+          "required": [
+            "name",
+            "rationale"
+          ],
+          "properties": {
+            "name": {
+              "enum": [
+                "restrained",
+                "committed",
+                "full-palette",
+                "drenched"
+              ]
+            },
+            "rationale": {
+              "$ref": "#/$defs/text"
+            },
+            "proportion": {
+              "type": "string"
+            },
+            "neutral_hue": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 360
+            }
+          }
+        },
+        "brand": {
+          "type": "object",
+          "required": [
+            "primary",
+            "primary-deep",
+            "primary-light",
+            "ink"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/colorEntry"
+          }
+        },
+        "neutral": {
+          "type": "object",
+          "minProperties": 5,
+          "additionalProperties": {
+            "$ref": "#/$defs/colorEntry"
+          }
+        },
+        "semantic": {
+          "type": "object",
+          "required": [
+            "success",
+            "warning",
+            "error",
+            "info"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/colorEntry"
+          }
+        },
+        "dataviz": {
+          "type": "object",
+          "required": [
+            "palette",
+            "categorical",
+            "sequential",
+            "diverging",
+            "rules"
+          ],
+          "properties": {
+            "palette": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/colorEntry"
+              }
+            },
+            "categorical": {
+              "type": "array",
+              "minItems": 4,
+              "items": {
+                "$ref": "#/$defs/colorValue"
+              }
+            },
+            "sequential": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "$ref": "#/$defs/colorValue"
+              }
+            },
+            "diverging": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "$ref": "#/$defs/colorValue"
+              }
+            },
+            "rules": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "roles": {
+          "type": "object",
+          "required": [
+            "light",
+            "dark"
+          ],
+          "properties": {
+            "light": {
+              "$ref": "#/$defs/roleSet"
+            },
+            "dark": {
+              "$ref": "#/$defs/roleSet"
+            }
+          }
+        },
+        "overlay": {
+          "type": "object",
+          "properties": {
+            "photo_horizontal": {
+              "type": "string"
+            },
+            "photo_bottom": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "required": [
+        "families",
+        "media"
+      ],
+      "properties": {
+        "families": {
+          "type": "object",
+          "required": [
+            "display",
+            "body",
+            "mono"
+          ],
+          "properties": {
+            "display": {
+              "$ref": "#/$defs/fontFamily"
+            },
+            "body": {
+              "$ref": "#/$defs/fontFamily"
+            },
+            "mono": {
+              "$ref": "#/$defs/fontFamily"
+            }
+          }
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "media": {
+          "type": "object",
+          "required": [
+            "web",
+            "print",
+            "social",
+            "video",
+            "slides"
+          ],
+          "properties": {
+            "web": {
+              "$ref": "#/$defs/webScale"
+            },
+            "print": {
+              "$ref": "#/$defs/mediumScale"
+            },
+            "social": {
+              "$ref": "#/$defs/mediumScale"
+            },
+            "video": {
+              "$ref": "#/$defs/mediumScale"
+            },
+            "slides": {
+              "$ref": "#/$defs/mediumScale"
+            }
+          }
+        }
+      }
+    },
+    "spacing": {
+      "type": "object",
+      "required": [
+        "unit",
+        "scale"
+      ],
+      "properties": {
+        "system": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "scale": {
+          "type": "object",
+          "minProperties": 6,
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "required": [
+        "web",
+        "print",
+        "social",
+        "video",
+        "slides",
+        "channels"
+      ],
+      "properties": {
+        "web": {
+          "type": "object",
+          "required": [
+            "containers",
+            "breakpoints",
+            "grid"
+          ],
+          "properties": {
+            "containers": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "breakpoints": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "grid": {
+              "type": "object"
+            },
+            "section_padding": {
+              "type": "object"
+            },
+            "deploy": {
+              "type": "string",
+              "description": "Deploy-agnostic note: tokens ship as tokens.css; no framework assumed."
+            }
+          }
+        },
+        "print": {
+          "type": "object",
+          "required": [
+            "bleed_mm",
+            "bleed_in",
+            "safe_margin_mm",
+            "color_mode",
+            "formats"
+          ],
+          "properties": {
+            "bleed_mm": {
+              "type": "number",
+              "minimum": 0
+            },
+            "bleed_in": {
+              "type": "number",
+              "minimum": 0
+            },
+            "safe_margin_mm": {
+              "type": "number",
+              "minimum": 0
+            },
+            "color_mode": {
+              "type": "string"
+            },
+            "icc": {
+              "type": "string",
+              "description": "Optional press output intent for print PDFs: a key (GRACoL2013, GRACoL2006, SWOP, FOGRA51, FOGRA39, JapanColor2011, JapanColor2001), an ICC description, or a path to a .icc file. Omitted: by meta.location (North America GRACoL2013, Europe FOGRA39, Japan JapanColor2011, else FOGRA39); a profile not installed locally falls back to the nearest local one with a note. Confirm with the printer.",
+              "examples": [
+                "GRACoL2013",
+                "FOGRA39",
+                "FOGRA51"
+              ]
+            },
+            "min_resolution_ppi": {
+              "type": "integer",
+              "minimum": 150
+            },
+            "formats": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "object",
+                "required": [
+                  "trim_mm"
+                ],
+                "properties": {
+                  "trim_mm": {
+                    "$ref": "#/$defs/size2"
+                  },
+                  "trim_in": {
+                    "$ref": "#/$defs/size2"
+                  },
+                  "safe_margin_mm": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "social": {
+          "type": "object",
+          "required": [
+            "formats"
+          ],
+          "properties": {
+            "formats": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": {
+                "type": "object",
+                "required": [
+                  "canvas_px",
+                  "safe_px"
+                ],
+                "properties": {
+                  "canvas_px": {
+                    "$ref": "#/$defs/size2"
+                  },
+                  "safe_px": {
+                    "$ref": "#/$defs/insets"
+                  },
+                  "use": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "logo_placement": {
+              "type": "string"
+            }
+          },
+          "description": "Brand's own organic social formats. Platform ad placements live in layout.channels."
+        },
+        "video": {
+          "type": "object",
+          "required": [
+            "canvas_px",
+            "action_safe_pct",
+            "title_safe_pct",
+            "lower_third"
+          ],
+          "properties": {
+            "canvas_px": {
+              "$ref": "#/$defs/size2"
+            },
+            "action_safe_pct": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 100
+            },
+            "title_safe_pct": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 100
+            },
+            "lower_third": {
+              "type": "object",
+              "required": [
+                "x_px",
+                "y_px",
+                "max_width_px"
+              ],
+              "properties": {
+                "x_px": {
+                  "type": "number"
+                },
+                "y_px": {
+                  "type": "number"
+                },
+                "max_width_px": {
+                  "type": "number"
+                },
+                "plate": {
+                  "type": "string"
+                }
+              }
+            },
+            "vertical": {
+              "type": "object"
+            }
+          }
+        },
+        "slides": {
+          "type": "object",
+          "required": [
+            "canvas_px",
+            "margin_px",
+            "columns",
+            "gutter_px"
+          ],
+          "properties": {
+            "canvas_px": {
+              "$ref": "#/$defs/size2"
+            },
+            "margin_px": {
+              "type": "number"
+            },
+            "columns": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "gutter_px": {
+              "type": "number"
+            },
+            "baseline_px": {
+              "type": "number"
+            }
+          }
+        },
+        "channels": {
+          "type": "object",
+          "description": "Per-platform ad/post specs. Field names are stable; values are a dated snapshot (see 'verified') and must be rechecked before posting.",
+          "required": [
+            "verified",
+            "google",
+            "facebook",
+            "instagram",
+            "tiktok",
+            "x",
+            "bluesky",
+            "linkedin"
+          ],
+          "properties": {
+            "verified": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/channel"
+          }
+        }
+      }
+    },
+    "radius": {
+      "type": "object",
+      "required": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "border": {
+      "type": "object",
+      "required": [
+        "hairline",
+        "standard",
+        "strong"
+      ],
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "elevation": {
+      "type": "object",
+      "required": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "logo": {
+      "type": "object",
+      "required": [
+        "master",
+        "lockup",
+        "measure",
+        "variants",
+        "selection",
+        "misuse"
+      ],
+      "properties": {
+        "master": {
+          "type": "object",
+          "required": [
+            "file",
+            "origin"
+          ],
+          "properties": {
+            "file": {
+              "type": "string"
+            },
+            "origin": {
+              "enum": [
+                "client-vector",
+                "traced-vtracer",
+                "traced-potrace"
+              ]
+            },
+            "source_fills": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/hex"
+              }
+            }
+          }
+        },
+        "lockup": {
+          "$ref": "#/$defs/text"
+        },
+        "measure": {
+          "type": "object",
+          "required": [
+            "name",
+            "definition"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "definition": {
+              "type": "string"
+            }
+          }
+        },
+        "variants": {
+          "type": "object",
+          "required": [
+            "primary",
+            "reversed",
+            "mono-light",
+            "mono-dark",
+            "icon",
+            "wordmark"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/logoVariant"
+          }
+        },
+        "selection": {
+          "type": "object",
+          "required": [
+            "method",
+            "min_ratio",
+            "preference",
+            "by_background",
+            "photo_rule"
+          ],
+          "properties": {
+            "method": {
+              "const": "first-preferred-meeting-min-ratio"
+            },
+            "min_ratio": {
+              "type": "number",
+              "minimum": 3
+            },
+            "preference": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "string"
+              }
+            },
+            "by_background": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "photo_rule": {
+              "type": "string"
+            },
+            "min_ratio_colour": {
+              "type": "number",
+              "minimum": 3,
+              "description": "Threshold for full-colour and reversed variants (default 4.5)."
+            },
+            "icon_preference": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "by_background_icon": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "overrides": {
+              "type": "object",
+              "description": "Explicit '<mode>.<bg-role>' (or 'icon:<mode>.<bg-role>') -> variant; still must pass its threshold.",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "misuse": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "required": [
+        "tone",
+        "principles",
+        "do",
+        "dont",
+        "banned_words",
+        "channels"
+      ],
+      "properties": {
+        "tone": {
+          "$ref": "#/$defs/text"
+        },
+        "principles": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string"
+          }
+        },
+        "do": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dont": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "banned_words": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "string"
+          }
+        },
+        "preferred_terms": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "punctuation": {
+          "type": "object"
+        },
+        "channels": {
+          "type": "object",
+          "required": [
+            "web",
+            "social",
+            "email",
+            "print",
+            "video"
+          ],
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "sample"
+            ],
+            "properties": {
+              "sample": {
+                "$ref": "#/$defs/text"
+              },
+              "max_words": {
+                "type": "integer"
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "samples": {
+          "type": "object",
+          "description": "Optional on-brand demo copy used by render.py (cta_primary, cta_secondary, alert, card_eyebrow, card_title, card_body, person_name, person_role, badges[], table_head[2], table[[label,value]]).",
+          "properties": {
+            "badges": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "table": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "table_head": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "required": [
+        "ui",
+        "logo_animation",
+        "lower_thirds",
+        "captions",
+        "transitions",
+        "reduced_motion"
+      ],
+      "properties": {
+        "ui": {
+          "type": "object",
+          "required": [
+            "easing",
+            "duration"
+          ],
+          "properties": {
+            "easing": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "duration": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "rules": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "logo_animation": {
+          "type": "object",
+          "required": [
+            "variant",
+            "duration_ms",
+            "sequence"
+          ],
+          "properties": {
+            "variant": {
+              "type": "string"
+            },
+            "duration_ms": {
+              "type": "integer"
+            },
+            "sequence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "easing": {
+              "type": "string"
+            },
+            "rules": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "lower_thirds": {
+          "type": "object",
+          "required": [
+            "in_ms",
+            "hold_ms",
+            "out_ms"
+          ],
+          "properties": {
+            "in_ms": {
+              "type": "integer"
+            },
+            "hold_ms": {
+              "type": "integer"
+            },
+            "out_ms": {
+              "type": "integer"
+            },
+            "easing": {
+              "type": "string"
+            }
+          }
+        },
+        "captions": {
+          "type": "object",
+          "required": [
+            "max_chars_per_line",
+            "max_lines"
+          ],
+          "properties": {
+            "max_chars_per_line": {
+              "type": "integer"
+            },
+            "max_lines": {
+              "type": "integer"
+            }
+          }
+        },
+        "transitions": {
+          "type": "object",
+          "required": [
+            "default",
+            "allowed",
+            "banned"
+          ]
+        },
+        "reduced_motion": {
+          "type": "string"
+        }
+      }
+    },
+    "iconography": {
+      "type": "object",
+      "required": [
+        "style",
+        "stroke_px",
+        "grid_px",
+        "sizes_px",
+        "min_px",
+        "library",
+        "color"
+      ],
+      "properties": {
+        "style": {
+          "enum": [
+            "line",
+            "filled",
+            "duotone"
+          ]
+        },
+        "stroke_px": {
+          "type": "number"
+        },
+        "grid_px": {
+          "type": "integer"
+        },
+        "sizes_px": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "min_px": {
+          "type": "integer"
+        },
+        "library": {
+          "type": "object",
+          "required": [
+            "name",
+            "licence"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "licence": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            }
+          }
+        },
+        "color": {
+          "type": "object"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "imagery": {
+      "type": "object",
+      "required": [
+        "principle",
+        "source_priority",
+        "approved_subjects",
+        "strictly_prohibited",
+        "overlay",
+        "technical",
+        "checklist"
+      ],
+      "properties": {
+        "principle": {
+          "type": "string"
+        },
+        "source_priority": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "rank",
+              "source",
+              "use_for"
+            ],
+            "properties": {
+              "rank": {
+                "type": "integer"
+              },
+              "source": {
+                "type": "string"
+              },
+              "use_for": {
+                "type": "string"
+              },
+              "tool": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "approved_subjects": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "strictly_prohibited": {
+          "type": "array",
+          "minItems": 5,
+          "items": {
+            "type": "string"
+          }
+        },
+        "overlay": {
+          "type": "object"
+        },
+        "technical": {
+          "type": "object"
+        },
+        "checklist": {
+          "type": "array",
+          "minItems": 6,
+          "items": {
+            "type": "string"
+          }
+        },
+        "current_assets": {
+          "type": "object"
+        },
+        "provenance_required": {
+          "type": "boolean",
+          "description": "true: every non-owned image (AI, stock) needs a credits/provenance record before it ships (QA gate rights check). Added in 2.1."
+        }
+      }
+    },
+    "components": {
+      "type": "object",
+      "required": [
+        "button",
+        "link",
+        "card",
+        "input",
+        "badge",
+        "alert",
+        "nav",
+        "table"
+      ],
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "required": [
+        "standard",
+        "required_pairs",
+        "contrast_pairs",
+        "logo_pairs",
+        "min_target_px"
+      ],
+      "properties": {
+        "standard": {
+          "type": "string"
+        },
+        "required_pairs": {
+          "type": "array",
+          "minItems": 6,
+          "items": {
+            "type": "object",
+            "required": [
+              "fg",
+              "bg",
+              "min"
+            ],
+            "properties": {
+              "fg": {
+                "type": "string",
+                "pattern": "^(text|ui)\\.[a-z0-9\\-]+$"
+              },
+              "bg": {
+                "type": "string",
+                "pattern": "^bg\\.[a-z0-9\\-]+$"
+              },
+              "min": {
+                "type": "number",
+                "minimum": 3
+              },
+              "modes": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "light",
+                    "dark"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "contrast_pairs": {
+          "type": "array",
+          "description": "Written by scripts/contrast.py. Never hand-typed.",
+          "items": {
+            "$ref": "#/$defs/contrastPair"
+          }
+        },
+        "logo_pairs": {
+          "type": "array",
+          "description": "Written by scripts/contrast.py."
+        },
+        "dataviz_pairs": {
+          "type": "array"
+        },
+        "computed": {
+          "type": "object"
+        },
+        "min_target_px": {
+          "type": "integer",
+          "minimum": 24
+        },
+        "focus": {
+          "type": "string"
+        },
+        "motion": {
+          "type": "string"
+        },
+        "semantics": {
+          "type": "string"
+        },
+        "min_ratio": {
+          "type": "object",
+          "required": [
+            "normal",
+            "large"
+          ],
+          "description": "Brand-wide WCAG floor used by consumers and the QA gate. Added in 2.1.",
+          "properties": {
+            "normal": {
+              "type": "number",
+              "minimum": 4.5
+            },
+            "large": {
+              "type": "number",
+              "minimum": 3
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 2,
+      "not": {
+        "pattern": "\\{\\{"
+      }
+    },
+    "hex": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "ref": {
+      "type": "string",
+      "pattern": "^\\{[a-zA-Z][a-zA-Z0-9_\\-]*(\\.[a-zA-Z0-9_\\-]+)+\\}$"
+    },
+    "colorValue": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/hex"
+        },
+        {
+          "$ref": "#/$defs/ref"
+        },
+        {
+          "type": "string",
+          "pattern": "^rgba?\\("
+        }
+      ]
+    },
+    "size2": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "insets": {
+      "type": "object",
+      "required": [
+        "top",
+        "right",
+        "bottom",
+        "left"
+      ],
+      "properties": {
+        "top": {
+          "type": "number",
+          "minimum": 0
+        },
+        "right": {
+          "type": "number",
+          "minimum": 0
+        },
+        "bottom": {
+          "type": "number",
+          "minimum": 0
+        },
+        "left": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "colorEntry": {
+      "type": "object",
+      "required": [
+        "hex",
+        "role"
+      ],
+      "properties": {
+        "hex": {
+          "$ref": "#/$defs/hex"
+        },
+        "rgb": {
+          "type": "string"
+        },
+        "oklch": {
+          "type": "string"
+        },
+        "cmyk": {
+          "type": "object",
+          "required": [
+            "c",
+            "m",
+            "y",
+            "k"
+          ],
+          "properties": {
+            "c": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "m": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "k": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        },
+        "cmyk_source": {
+          "type": "string",
+          "description": "'specified' or 'approximate:<method>' (written by contrast.py)."
+        },
+        "pantone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "$ref": "#/$defs/text"
+        },
+        "source": {
+          "type": "string"
+        }
+      }
+    },
+    "roleSet": {
+      "type": "object",
+      "required": [
+        "bg",
+        "text",
+        "ui"
+      ],
+      "properties": {
+        "bg": {
+          "type": "object",
+          "required": [
+            "page",
+            "surface",
+            "inverse",
+            "primary"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/colorValue"
+          }
+        },
+        "text": {
+          "type": "object",
+          "required": [
+            "default",
+            "body",
+            "muted",
+            "on-inverse",
+            "muted-on-inverse",
+            "on-primary",
+            "link",
+            "link-hover"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/colorValue"
+          }
+        },
+        "ui": {
+          "type": "object",
+          "required": [
+            "border",
+            "border-strong",
+            "focus-ring"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/colorValue"
+          }
+        }
+      }
+    },
+    "fontFamily": {
+      "type": "object",
+      "required": [
+        "name",
+        "stack",
+        "role",
+        "weights",
+        "source",
+        "licence",
+        "files"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "stack": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "weights": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 900
+          }
+        },
+        "source": {
+          "enum": [
+            "google-fonts",
+            "adobe-fonts",
+            "local",
+            "commercial",
+            "system"
+          ]
+        },
+        "google_css": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "files": {
+          "type": "object",
+          "description": "weight -> path relative to the brand JSON (ttf/otf/woff2). Needed for print, video and slides.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "licence": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            },
+            "file": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "embedding": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "webStep": {
+      "type": "object",
+      "required": [
+        "size",
+        "lh",
+        "weight",
+        "family"
+      ],
+      "properties": {
+        "size": {
+          "type": "string"
+        },
+        "lh": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "weight": {
+          "type": "integer"
+        },
+        "family": {
+          "enum": [
+            "display",
+            "body",
+            "mono"
+          ]
+        },
+        "tracking": {
+          "type": "string"
+        },
+        "transform": {
+          "type": "string"
+        },
+        "use": {
+          "type": "string"
+        }
+      }
+    },
+    "webScale": {
+      "type": "object",
+      "required": [
+        "unit",
+        "base",
+        "ratio",
+        "min_size",
+        "steps"
+      ],
+      "properties": {
+        "unit": {
+          "const": "rem"
+        },
+        "base": {
+          "type": "string",
+          "description": "Root size: 1rem in px (usually 16px). Consumers convert rem with it."
+        },
+        "ratio": {
+          "type": "number",
+          "minimum": 1.125
+        },
+        "min_size": {
+          "type": "string"
+        },
+        "measure": {
+          "type": "string"
+        },
+        "steps": {
+          "type": "object",
+          "required": [
+            "display",
+            "h1",
+            "h2",
+            "h3",
+            "body",
+            "small",
+            "eyebrow"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/webStep"
+          }
+        }
+      }
+    },
+    "mediumStep": {
+      "type": "object",
+      "required": [
+        "size",
+        "lh",
+        "weight",
+        "family"
+      ],
+      "properties": {
+        "size": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "lh": {
+          "type": "number"
+        },
+        "weight": {
+          "type": "integer"
+        },
+        "family": {
+          "enum": [
+            "display",
+            "body",
+            "mono"
+          ]
+        },
+        "tracking": {
+          "type": "string"
+        },
+        "transform": {
+          "type": "string"
+        },
+        "use": {
+          "type": "string"
+        }
+      }
+    },
+    "mediumScale": {
+      "type": "object",
+      "required": [
+        "unit",
+        "min_size",
+        "steps"
+      ],
+      "properties": {
+        "unit": {
+          "enum": [
+            "pt",
+            "px"
+          ]
+        },
+        "canvas_px": {
+          "$ref": "#/$defs/size2"
+        },
+        "min_size": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "min_body": {
+          "type": "number"
+        },
+        "steps": {
+          "type": "object",
+          "minProperties": 3,
+          "additionalProperties": {
+            "$ref": "#/$defs/mediumStep"
+          }
+        }
+      }
+    },
+    "logoVariant": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "not_applicable"
+          ],
+          "properties": {
+            "not_applicable": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "use",
+            "colorway",
+            "fill_map",
+            "files",
+            "aspect_ratio",
+            "clear_space",
+            "min_size"
+          ],
+          "properties": {
+            "use": {
+              "$ref": "#/$defs/text"
+            },
+            "colorway": {
+              "enum": [
+                "full-colour",
+                "reversed",
+                "mono-dark",
+                "mono-light"
+              ]
+            },
+            "fill_map": {
+              "type": "object",
+              "description": "master fill hex -> colour ref used in this variant",
+              "additionalProperties": {
+                "$ref": "#/$defs/colorValue"
+              }
+            },
+            "files": {
+              "type": "object",
+              "required": [
+                "svg",
+                "png",
+                "pdf_cmyk"
+              ],
+              "properties": {
+                "svg": {
+                  "type": "string",
+                  "pattern": "\\.svg$"
+                },
+                "png": {
+                  "type": "object",
+                  "required": [
+                    "1x",
+                    "2x",
+                    "4x"
+                  ],
+                  "additionalProperties": {
+                    "type": "string",
+                    "pattern": "\\.png$"
+                  }
+                },
+                "pdf_cmyk": {
+                  "type": "string",
+                  "pattern": "\\.pdf$"
+                }
+              }
+            },
+            "aspect_ratio": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "clear_space": {
+              "type": "object",
+              "required": [
+                "x_multiple",
+                "fraction_of_height",
+                "basis"
+              ],
+              "properties": {
+                "x_multiple": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "fraction_of_height": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 1
+                },
+                "basis": {
+                  "type": "string"
+                }
+              }
+            },
+            "min_size": {
+              "type": "object",
+              "required": [
+                "px_width",
+                "mm_width"
+              ],
+              "properties": {
+                "px_width": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "mm_width": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "contrastPair": {
+      "type": "object",
+      "required": [
+        "mode",
+        "fg",
+        "bg",
+        "fg_hex",
+        "bg_hex",
+        "ratio",
+        "aa",
+        "aa_large",
+        "aaa"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "light",
+            "dark"
+          ]
+        },
+        "fg": {
+          "type": "string"
+        },
+        "bg": {
+          "type": "string"
+        },
+        "fg_hex": {
+          "type": "string"
+        },
+        "bg_hex": {
+          "type": "string"
+        },
+        "ratio": {
+          "type": "number",
+          "minimum": 1
+        },
+        "aa": {
+          "type": "boolean"
+        },
+        "aa_large": {
+          "type": "boolean"
+        },
+        "aaa": {
+          "type": "boolean"
+        },
+        "required_min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "pass": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "channel": {
+      "type": "object",
+      "required": [
+        "kind",
+        "placements",
+        "text_on_image",
+        "copy_limits",
+        "file_limits",
+        "logo_variant",
+        "type_scale"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "covers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "placements": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "canvas_px",
+              "aspect"
+            ],
+            "properties": {
+              "canvas_px": {
+                "$ref": "#/$defs/size2"
+              },
+              "aspect": {
+                "type": "string",
+                "pattern": "^[0-9.]+:[0-9.]+$"
+              },
+              "min_px": {
+                "$ref": "#/$defs/size2"
+              },
+              "safe_px": {
+                "$ref": "#/$defs/insets"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "text_on_image": {
+          "type": "string"
+        },
+        "copy_limits": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "file_limits": {
+          "type": "object"
+        },
+        "logo_variant": {
+          "type": "string"
+        },
+        "type_scale": {
+          "enum": [
+            "social",
+            "video",
+            "slides",
+            "print",
+            "web"
+          ]
+        }
+      }
+    }
+  }
+}
